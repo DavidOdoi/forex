@@ -117,7 +117,7 @@ export function EditorialReviewPage({ review, research, countries = [], demo = f
         </aside>
         {platformImage && <figure className="br-platform-image br-opening-image" style={{ maxWidth: platformImage.width }}>
           <a href={platformImage.src} target="_blank" rel="noopener noreferrer" aria-label={`View the ${platformImage.title} at full size`}><Image src={platformImage.src} width={platformImage.width} height={platformImage.height} alt={platformImage.alt} loading="eager" fetchPriority="high" decoding="async" unoptimized /></a>
-          <figcaption>{platformImage.title}. <a href={platformImage.sourceUrl} target="_blank" rel="noopener noreferrer">Image: {review.broker.name}</a>. Product illustration, not our live-account test. <a href={platformImage.src} target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
+          <figcaption>{platformImage.title}. <a href={platformImage.sourceUrl} target="_blank" rel="noopener noreferrer">Image: {platformImage.credit ?? review.broker.name}</a>. {platformImage.caption ?? "Product illustration, not our live-account test."} <a href={platformImage.src} target="_blank" rel="noopener noreferrer">View full size</a>.</figcaption>
         </figure>}
         {platformImage && openingActions}
         </div>

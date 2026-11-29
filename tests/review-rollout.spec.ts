@@ -7,6 +7,7 @@ import { reviewMetadata, reviewStructuredData } from "../src/lib/reviews/seo";
 import { reviewPlatformImage, reviewMediaAssets } from "../src/lib/reviews/media";
 import { verifiedSources } from "../src/lib/reviews/template";
 import { wordCount } from "../src/lib/reviews/digest";
+import { selectedReviewBrokers } from "../src/lib/reviews/selection";
 
 test("all broker scopes have their own opening and three honest FAQ answers without leaking Exness facts", () => {
   let scopes = 0;
@@ -46,13 +47,17 @@ test("all broker scopes have their own opening and three honest FAQ answers with
   wrongScope.jurisdiction = "Singapore";
   expect(reviewPlatformImage(wrongScope)).toBeUndefined();
   expect(new Set(reviewMediaAssets.map(asset => asset.slug)).size).toBe(reviewMediaAssets.length);
+  for (const { slug } of selectedReviewBrokers) {
+    expect(reviewPlatformImage(getReview(slug)!.review), `${slug} needs its own sourced image`).toBeDefined();
+  }
 });
 
 test("retail, country and institutional pages render the shared opening and matching FAQ data without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
-    for (const [slug, country] of [["exness", undefined], ["xm", undefined], ["ic-markets", undefined], ["pepperstone", "Australia"], ["ig", undefined], ["fp-markets", undefined], ["capital-com", undefined], ["hantec-markets", undefined], ["plus500", undefined], ["oanda", undefined], ["tickmill", undefined], ["cmc-markets", undefined], ["xtb", undefined], ["interactive-brokers", undefined], ["avatrade", undefined], ["blackbull-markets", undefined], ["etoro", undefined], ["aafx-trading", undefined], ["z-forex", undefined], ["trading-com", undefined]] as const) {
+    const routes = [...selectedReviewBrokers.map(({ slug }) => [slug, undefined] as const), ["pepperstone", "Australia"] as const];
+    for (const [slug, country] of routes) {
       await page.goto(`http://127.0.0.1:3100/reviews/${slug}${country ? `?country=${country}` : ""}`);
       const { review } = getReview(slug, country)!;
       await expect(page.locator(".br-intro p")).toHaveCount(2);
@@ -67,7 +72,9 @@ test("retail, country and institutional pages render the shared opening and matc
       if (image) {
         await page.locator('.br-opening-image img').scrollIntoViewIfNeeded();
         await expect.poll(() => page.locator('.br-opening-image img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(image.width);
-        await expect(page.locator('.br-opening-image figcaption')).toContainText(`Image: ${review.broker.name}`);
+        await expect(page.locator('.br-opening-image figcaption')).toContainText(`Image: ${image.credit ?? review.broker.name}`);
+        await expect(page.locator('.br-opening-image img')).toHaveAttribute('alt', image.alt);
+        await expect(page.locator('.br-opening-image figcaption a').first()).toHaveAttribute('href', image.sourceUrl);
       }
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", indexable ? "index, follow" : "noindex, follow");
       if (slug !== "exness") await expect(page.locator('[data-illustrative-cost]')).toContainText(`Not a measured ${review.broker.name} quote`);
@@ -75,12 +82,23 @@ test("retail, country and institutional pages render the shared opening and matc
   } finally { await context.close(); }
 });
 
-test("new image and plain-text openings fit phones and retain the broker-specific cost calculator", async ({ page }) => {
-  for (const slug of ['exness', 'xm', 'ic-markets', 'pepperstone', 'ig', 'fp-markets', 'capital-com', 'hantec-markets', 'plus500', 'oanda', 'tickmill', 'cmc-markets', 'xtb', 'interactive-brokers', 'avatrade', 'blackbull-markets', 'etoro', 'aafx-trading', 'z-forex', 'trading-com']) for (const width of [320, 390, 1440]) {
+test("broker images fit phones and retain the broker-specific cost calculator", async ({ page }) => {
+  for (const { slug } of selectedReviewBrokers) for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`/reviews/${slug}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${slug}/${width}`).toBe(true);
     await expect(page.locator('.br-intro p')).toHaveCount(2);
+    const verdict = await page.locator('.br-verdict-box').boundingBox();
+    const image = await page.locator('.br-opening-image').boundingBox();
+    expect(image, `${slug}/${width} has its own opening image`).toBeTruthy();
+    if (width < 1100) expect(image!.y).toBeGreaterThanOrEqual(verdict!.y + verdict!.height - 1);
+    else expect(image!.x).toBeGreaterThanOrEqual(verdict!.x + verdict!.width - 1);
+    const alternativeTitle = page.locator('#open-account-hero .br-account-title');
+    if (await alternativeTitle.count()) {
+      const title = await alternativeTitle.boundingBox();
+      const button = await page.locator('#open-account-hero .br-account-button').boundingBox();
+      expect(button!.y, `${slug}/${width} alternative button clears its heading`).toBeGreaterThanOrEqual(title!.y + title!.height - 1);
+    }
   }
   await page.goto('/reviews/ic-markets#fees');
   await page.getByLabel('Standard lots', { exact: true }).fill('2');

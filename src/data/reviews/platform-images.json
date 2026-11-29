@@ -169,5 +169,163 @@
     "sourceUrl": "https://hmarkets.com/",
     "publisherHost": "hmarkets.com",
     "evidenceSourceId": null
+  },
+  {
+    "slug": "plus500",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/plus500-platform-preview.webp",
+    "title": "Plus500 CFD platform preview",
+    "width": 1022,
+    "height": 880,
+    "alt": "Plus500 CFD platform illustration showing a desktop trading screen, market watchlist and mobile app",
+    "sourceUrl": "https://cdn-main.plus500.com/en/",
+    "publisherHost": "cdn-main.plus500.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "oanda",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/oanda-platform-preview.webp",
+    "title": "OANDA US platform preview",
+    "width": 939,
+    "height": 752,
+    "alt": "OANDA US product illustration with forex charts and quotes on a desktop, tablet and phone",
+    "sourceUrl": "https://www.oanda.com/us-en/trading/platforms/",
+    "publisherHost": "oanda.com",
+    "evidenceSourceId": null,
+    "caption": "US product illustration; platform availability varies by entity. Not our live-account test."
+  },
+  {
+    "slug": "tickmill",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/tickmill-platform-preview.webp",
+    "title": "Tickmill MetaTrader 4 preview",
+    "width": 686,
+    "height": 441,
+    "alt": "Tickmill MT4 product illustration with trading charts and order controls on a laptop and phone",
+    "sourceUrl": "https://www.tickmill.com/trading-platforms",
+    "publisherHost": "tickmill.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "cmc-markets",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/cmc-markets-platform-preview.webp",
+    "title": "CMC Markets trading platform preview",
+    "width": 569,
+    "height": 358,
+    "alt": "CMC Markets web platform screenshot with a market watchlist, gold chart and order controls",
+    "sourceUrl": "https://www.cmcmarkets.com/en/trading-platforms",
+    "publisherHost": "cmcmarkets.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "xtb",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/xtb-platform-preview.webp",
+    "title": "XTB mobile app preview",
+    "width": 558,
+    "height": 622,
+    "alt": "XTB mobile app illustration showing a watchlist with share and gold market quotes",
+    "sourceUrl": "https://www.xtb.com/int",
+    "publisherHost": "xtb.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "interactive-brokers",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/interactive-brokers-platform-preview.webp",
+    "title": "Interactive Brokers IBKR Desktop preview",
+    "width": 1200,
+    "height": 709,
+    "alt": "Interactive Brokers IBKR Desktop product illustration with a price chart, market data and order panel on a laptop",
+    "sourceUrl": "https://www.interactivebrokers.com/en/trading/ibkr-desktop.php",
+    "publisherHost": "interactivebrokers.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "avatrade",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/avatrade-platform-preview.webp",
+    "title": "AvaTrade WebTrader preview",
+    "width": 760,
+    "height": 567,
+    "alt": "AvaTrade WebTrader product illustration showing a watchlist, price charts and dealing controls",
+    "sourceUrl": "https://www.avatrade.com/",
+    "publisherHost": "avatrade.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "blackbull-markets",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/blackbull-markets-platform-preview.webp",
+    "title": "BlackBull Markets TradingView preview",
+    "width": 757,
+    "height": 403,
+    "alt": "BlackBull Markets illustration with desktop TradingView charts and a mobile market watchlist",
+    "sourceUrl": "https://blackbull.com/en/",
+    "publisherHost": "blackbull.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "z-forex",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/z-forex-platform-preview.webp",
+    "title": "ZForex MetaTrader 5 preview",
+    "width": 1000,
+    "height": 982,
+    "alt": "ZForex MT5 product illustration showing a desktop forex price chart and market quotes",
+    "sourceUrl": "https://zforex.com/trading-platforms/metatrader-5/",
+    "publisherHost": "zforex.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "trading-com",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/trading-com-platform-preview.webp",
+    "title": "Trading.com US mobile platform preview",
+    "width": 1200,
+    "height": 675,
+    "alt": "Trading.com US product illustration showing its branded mobile trading platform",
+    "sourceUrl": "https://www.trading.com/us/",
+    "publisherHost": "trading.com",
+    "evidenceSourceId": null,
+    "caption": "US product illustration; platform availability varies by entity. Not our live-account test."
+  },
+  {
+    "slug": "aafx-trading",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/aafx-trading-cftc-notice.webp",
+    "title": "AAFX Trading entry on the CFTC RED List",
+    "width": 589,
+    "height": 472,
+    "alt": "CFTC RED List entry for AAFX Trading showing the 25 April 2017 listing date, U.S. registration warning and limitation statement",
+    "sourceUrl": "https://www.cftc.gov/REDlist/node/220641",
+    "publisherHost": "cftc.gov",
+    "evidenceSourceId": "aafx-red",
+    "credit": "CFTC",
+    "caption": "Public regulatory record, captured 29 November 2026. The CFTC states that listing does not establish a legal violation. Not a platform test."
   }
 ]

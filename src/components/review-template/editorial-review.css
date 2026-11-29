@@ -463,6 +463,7 @@ body:has(.br-review) > header .bg-gold {
 .br-opening-grid .br-verdict-box { grid-area: answer; display: block; }
 .br-opening-grid .br-verdict-action { grid-area: actions; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border: 1px solid var(--br-line); border-radius: 12px; }
 .br-opening-grid .br-verdict-action .br-account-hero { margin: 0; }
+.br-opening-grid .br-verdict-action > .br-account:not(.br-account-hero) { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; min-width: 0; }
 .br-opening-grid .br-verdict-copy { padding: 20px; }
 .br-opening-grid .br-fit { gap: 16px; }
 .br-opening-grid .br-opening-image { grid-area: image; margin-bottom: 0 !important; min-width: 0; }
