@@ -36,7 +36,7 @@ export function ReaderMarket({ current, countries, slug }: { current: string | n
       {!countries.length && <option value="">Country not established</option>}
       {countries.map(country => <option key={country} value={country}>{country === "Global" ? "Global overview" : country}</option>)}
     </select><ChevronDown size={16} aria-hidden="true" /></div>
-    <p>Check the company that would hold your account.</p>
+    <p>Check your contracting company.</p>
     {countries.length > 1 && <details className="br-scope-links"><summary>Entity source notes</summary><ul>{countries.filter(country => country !== current).map(country => <li key={country}><Link href={`/reviews/${slug}${country === "Global" ? "" : `?country=${encodeURIComponent(country)}`}`}>{country === "Global" ? "Global overview" : country}</Link></li>)}</ul></details>}
   </div>;
 }

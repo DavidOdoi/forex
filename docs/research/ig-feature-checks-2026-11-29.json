@@ -1,0 +1,64 @@
+{
+  "checkedDate": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://www.ig.com/uk/trading-platforms",
+      "finalUrl": "https://www.ig.com/uk/trading-platforms",
+      "title": "Trading Platforms Comparison: Find the Best Platform for You - IG UK",
+      "status": 200,
+      "retrievedAt": "2026-11-29T19:49:47.627Z",
+      "sha256": "2142b5f0d4de94b9fe5604e2bc1adf1699159ce119b95fa2630539510b30ae62",
+      "id": "ig-platforms-2026",
+      "finding": "IG web/app, Android/iOS and MT4, MT5, TradingView, ProRealTime and L2 Dealer are listed as UK options.",
+      "scope": "UK public resources, not confirmation of IG International account access",
+      "method": "Public Chromium page inspection. No login, application, funded trading, execution measurement, withdrawal or support test."
+    },
+    {
+      "url": "https://www.ig.com/uk/trading-platforms/trading-apps",
+      "finalUrl": "https://www.ig.com/uk/trading-platforms/trading-apps",
+      "title": "Trading Apps: Try the UK's Best Mobile Trading App | IG UK",
+      "status": 200,
+      "retrievedAt": "2026-11-29T19:49:53.093Z",
+      "sha256": "1f88b51a08e70aa3ee32779e91d3aa781f1d6938bc1d5a62f3c37e544b8007e9",
+      "id": "ig-mobile-2026",
+      "finding": "The UK mobile page documents charts, alerts, trailing stops and a premium for guaranteed stops if triggered.",
+      "scope": "UK public resources, not confirmation of IG International account access",
+      "method": "Public Chromium page inspection. No login, application, funded trading, execution measurement, withdrawal or support test."
+    },
+    {
+      "url": "https://www.ig.com/uk/learn-to-trade/ig-academy",
+      "finalUrl": "https://www.ig.com/uk/learn-to-trade/ig-academy",
+      "title": "IG Academy | Spread Betting Courses and Training - IG UK",
+      "status": 200,
+      "retrievedAt": "2026-11-29T19:43:49.794Z",
+      "sha256": "f0c306bef8d83485a6390e4b6aedf5f138334c6bdc8f93347be6416f0e6c9811",
+      "id": "ig-academy-2026",
+      "finding": "Academy advertises free courses, video, interactive exercises, quizzes and webinars.",
+      "scope": "UK public resources, not confirmation of IG International account access",
+      "method": "Public Chromium page inspection. No login, application, funded trading, execution measurement, withdrawal or support test."
+    },
+    {
+      "url": "https://www.ig.com/uk/trading-platforms/trading-signals",
+      "finalUrl": "https://www.ig.com/uk/trading-platforms/trading-signals",
+      "title": "IG Trading Signals | IG UK",
+      "status": 200,
+      "retrievedAt": "2026-11-29T19:43:50.303Z",
+      "sha256": "65a6739b01a194f07a945e3708a743a039dd2881a54e981c037380c75a98fb5b",
+      "id": "ig-signals-2026",
+      "finding": "The UK signals page identifies Autochartist and PIA-First as providers.",
+      "scope": "UK public resources, not confirmation of IG International account access",
+      "method": "Public Chromium page inspection. No login, application, funded trading, execution measurement, withdrawal or support test."
+    }
+  ],
+  "excluded": [
+    "The competitor\u2019s editorial Trust Score, rankings and star ratings",
+    "Competitor-measured spread averages and execution metrics",
+    "Unverified indicator counts and group-wide product counts",
+    "Banking or compensation protections inferred across different entities"
+  ],
+  "failedLead": {
+    "url": "https://www.ig.com/uk/trading-platforms/order-management",
+    "status": 404,
+    "action": "Excluded. Mobile risk tools are supported by the working mobile-app source."
+  }
+}

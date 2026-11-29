@@ -81,7 +81,15 @@ export interface SourcedAccountComparison {
   checkedAt: string;
   sourceIds: string[];
 }
+export interface ReviewFeatureTable {
+  id: string;
+  section: "platforms" | "research";
+  caption: string;
+  scope: string;
+  fields: ReviewField[];
+}
 export interface BrokerReview {
+  featureTables?: ReviewFeatureTable[];
   suppliedResearch?: { title: string; reportedResearchDate: string; independentRecheck: "blocked"; note: string; archivePath: string; reportedFindings: { topic: string; findings: string[]; sourceIds: string[] }[] };
   accountComparisons?: SourcedAccountComparison[];
   quickFactFields?: { label: string; fieldId: string; state: "text" | "yes" | "no" }[];

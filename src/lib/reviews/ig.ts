@@ -22,6 +22,26 @@ export function applyIgResearch(review: BrokerReview) {
   source("ig-uk", "IG UK forex and entity disclosures", "/uk/forex");
   source("ig-demo", "IG UK demo account", "/uk/demo-account");
   source("ig-signup", "IG International application", "/en/application-form");
+  const refreshedAt = "2026-11-29";
+  for (const [id, title, path] of [
+    ["ig-platforms-2026", "IG UK platform comparison", "/uk/trading-platforms"],
+    ["ig-mobile-2026", "IG UK mobile tools and order controls", "/uk/trading-platforms/trading-apps"],
+    ["ig-academy-2026", "IG Academy courses and webinars", "/uk/learn-to-trade/ig-academy"],
+    ["ig-signals-2026", "IG UK signal providers", "/uk/trading-platforms/trading-signals"],
+  ]) review.sources.push({ id, title, url: `https://www.ig.com${path}`, publisher: "IG", checkedAt: refreshedAt, legalEntity, jurisdiction: "Global" });
+  const feature = (id: string, label: string, value: string, sourceIds: string[]): ReviewField => ({ id, label, value, sourceIds, status: "verified", legalEntity, jurisdiction: "Global", checkedAt: refreshedAt });
+  review.featureTables = [
+    { id: "ig-platform-options", section: "platforms", caption: "Platform and mobile features", scope: "UK examples; confirm IG International access separately.", fields: [
+      feature("ig-native-tools", "Web and mobile", "IG platform; Android and iOS apps.", ["ig-platforms-2026"]),
+      feature("ig-metatrader-options", "MetaTrader", "MT4 and MT5 listed in the UK.", ["ig-platforms-2026"]),
+      feature("ig-specialist-options", "Specialist tools", "TradingView, ProRealTime and L2 Dealer.", ["ig-platforms-2026"]),
+      feature("ig-mobile-risk-tools", "Mobile risk tools", "Charts, alerts and trailing stops; guaranteed stops cost a premium if triggered.", ["ig-mobile-2026"]),
+    ] },
+    { id: "ig-learning-tools", section: "research", caption: "Research and education resources", scope: "UK resources; confirm availability for your account.", fields: [
+      feature("ig-academy-tools", "IG Academy", "Free courses, videos, exercises, quizzes and webinars.", ["ig-academy-2026"]),
+      feature("ig-signal-tools", "Trading signals", "Autochartist and PIA-First.", ["ig-signals-2026"]),
+    ] },
+  ];
   const fields = (): ReviewField[] => [...review.keyData, ...review.benchmarks, ...review.chapters.flatMap(chapter => chapter.panels.flatMap(panel => panel.fields))];
   fields().forEach(field => Object.assign(field, { value: null, status: "not-researched", sourceIds: [], legalEntity: null, jurisdiction: null, checkedAt: null }));
   const set = (id: string, value: string, sourceIds: string[]) => {
@@ -101,5 +121,5 @@ export function applyIgResearch(review: BrokerReview) {
   review.faqs[6] = { question: "Does IG charge forex commission?", answer: "Standard forex CFD dealing charges are generally incorporated into the spread. Specialist execution and other products can have separate commissions. Add overnight funding, conversion and any platform/data charges when comparing the total cost.", sourceIds: ["ig-costs"] };
   review.customerReviews = { publisher: "Trustpilot", url: "https://www.trustpilot.com/review/ig.com", rating: null, reviewCount: null, checkedAt: null, researchNote: "The supplied article’s approximate score is not independently confirmed. Check the live profile; no numerical rating or review count is asserted here." };
   review.accountOpening = { url: "https://www.ig.com/en/application-form", status: "verified", sourceIds: ["ig-signup"], ...common, isAffiliate: false };
-  review.publication = { publishedAt: null, updatedAt: checkedAt, approvedAt: null, approvedBy: null };
+  review.publication = { publishedAt: null, updatedAt: refreshedAt, approvedAt: null, approvedBy: null };
 }
