@@ -1,10 +1,12 @@
 import { BrokerRecommendations } from "@/components/broker-recommendations/broker-recommendations";
 import type { Metadata } from "next";
 import { canonical, indexable } from "@/lib/site";
-import { PageHero } from "@/components/site-header";
-import { ReviewDirectory } from "@/components/review-directory";
+import Link from "next/link";
+import { ReviewGallery } from "@/components/review-gallery";
 import { ReviewDirectoryIndex } from "@/components/review-directory-index";
 import { visibleReviewEntries } from "@/lib/reviews/visibility";
+import { getReview } from "@/lib/reviews/catalog";
+import styles from "./reviews.module.css";
 
 const entries = visibleReviewEntries();
 export const metadata: Metadata = {
@@ -16,14 +18,18 @@ export const metadata: Metadata = {
   robots: { index: indexable, follow: true },
 };
 export default function Page() {
-  return <main>
-    <PageHero eyebrow={`${entries.length} BROKERS · SOURCE-BASED RESEARCH`} title="Forex broker reviews."
-      accent="Start with the facts."
-      text={`Compare ${entries.map(entry => entry.name).join(", ")}. Each review links to sources and identifies outstanding checks. We have not carried out hands-on testing or published broker ratings.`} ><BrokerRecommendations /></PageHero>
-    <section className="mx-auto max-w-7xl space-y-8 px-6 pb-28" aria-label="Selected broker reviews">
-      <div className="grid gap-4 sm:grid-cols-3">{[[entries.length, "Broker reviews to explore"], [entries.filter(entry => entry.sourceCount > 0).length, "With linked source material"], ["Global", "With entity-specific research"]].map(([value,label]) => <div key={label} className="rounded-2xl border bg-card p-6"><p className="font-display text-5xl">{value}</p><p className="mt-2 text-muted-foreground">{label}</p></div>)}</div>
-      <ReviewDirectory entries={entries} />
-      <ReviewDirectoryIndex entries={entries} />
-    </section>
+  const gallery = entries.map(entry => ({ ...entry, reviewYear: getReview(entry.slug)?.review.sources.map(source => source.checkedAt).sort().at(-1)?.slice(0, 4) }));
+  return <main className={styles.page}>
+    <div className={styles.shell}>
+      <header className={styles.intro}>
+        <p className={styles.eyebrow}>THE DEVIN FOREX REVIEW LIBRARY</p>
+        <h1>Forex broker reviews</h1>
+        <p className={styles.lede}>Compare fees, platforms and account rules across {entries.length} forex brokers. Choose a review for account comparisons, key risks and links to the original sources.</p>
+        <p className={styles.method}>Our reviews use source-based research; we have not carried out live-account testing. <Link href="/about#research-methodology">How we research brokers</Link>.</p>
+      </header>
+      <details className={styles.country}><summary>Brokers for your country</summary><BrokerRecommendations /></details>
+      <section aria-label="Selected broker reviews"><ReviewGallery entries={gallery} /></section>
+      <div className={styles.index}><ReviewDirectoryIndex entries={entries} /></div>
+    </div>
   </main>;
 }

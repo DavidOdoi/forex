@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "exness",
+    "src": "/images/broker-logos/exness.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "xm",
+    "src": "/images/broker-logos/xm.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "ic-markets",
+    "src": "/images/broker-logos/ic-markets.webp",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "slug": "pepperstone",
+    "src": "/images/broker-logos/pepperstone.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "fusion-markets",
+    "src": "/images/broker-logos/fusion-markets.webp",
+    "width": 48,
+    "height": 48
+  },
+  {
+    "slug": "ig",
+    "src": "/images/broker-logos/ig.webp",
+    "width": 57,
+    "height": 57
+  },
+  {
+    "slug": "fp-markets",
+    "src": "/images/broker-logos/fp-markets.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "capital-com",
+    "src": "/images/broker-logos/capital-com.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "hantec-markets",
+    "src": "/images/broker-logos/hantec-markets.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "plus500",
+    "src": "/images/broker-logos/plus500.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "oanda",
+    "src": "/images/broker-logos/oanda.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "tickmill",
+    "src": "/images/broker-logos/tickmill.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "cmc-markets",
+    "src": "/images/broker-logos/cmc-markets.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "xtb",
+    "src": "/images/broker-logos/xtb.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "interactive-brokers",
+    "src": "/images/broker-logos/interactive-brokers.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "avatrade",
+    "src": "/images/broker-logos/avatrade.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "blackbull-markets",
+    "src": "/images/broker-logos/blackbull-markets.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "etoro",
+    "src": "/images/broker-logos/etoro.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "trading-com",
+    "src": "/images/broker-logos/trading-com.webp",
+    "width": 128,
+    "height": 128
+  },
+  {
+    "slug": "z-forex",
+    "src": "/images/broker-logos/z-forex.svg",
+    "width": 160,
+    "height": 49
+  }
+]

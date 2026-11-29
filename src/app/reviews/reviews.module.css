@@ -1,0 +1,20 @@
+.page { background: #fff; color: #000; }
+.shell { max-width: 1440px; margin-inline: auto; padding: 48px 40px 80px; }
+.intro { max-width: 850px; margin-bottom: 28px; }
+.eyebrow { margin-bottom: 14px; font-size: 13px; letter-spacing: .16em; font-weight: 700; }
+.intro h1 { font-size: clamp(34px, 4.5vw, 58px); font-weight: 750; line-height: 1.12; letter-spacing: -.045em; }
+.intro h1::after { content: ""; display: block; width: 90px; height: 4px; margin-top: 24px; background: #086066; }
+.lede { margin-top: 23px; font-size: 18px; line-height: 1.65; }
+.method { margin-top: 12px; font-size: 15px; line-height: 1.6; }
+.method a { font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.country { margin-block: 28px 48px; border: 1px solid #ddd; border-radius: 12px; padding: 18px 20px; }
+.country > summary { cursor: pointer; font-size: 17px; font-weight: 700; min-height: 24px; }
+.country[open] > summary { margin-bottom: 20px; }
+.index { margin-top: 40px; }
+.index p, .index a { color: #000; }
+@media (max-width: 767px) {
+  .shell { padding: 30px 20px 60px; }
+  .intro { margin-bottom: 25px; }
+  .lede { font-size: 17px; }
+  .country { margin-block: 24px 32px; padding: 16px; }
+}
