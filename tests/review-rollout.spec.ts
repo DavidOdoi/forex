@@ -48,7 +48,10 @@ test("all broker scopes have their own opening and three honest FAQ answers with
   expect(reviewPlatformImage(wrongScope)).toBeUndefined();
   expect(new Set(reviewMediaAssets.map(asset => asset.slug)).size).toBe(reviewMediaAssets.length);
   for (const { slug } of selectedReviewBrokers) {
-    expect(reviewPlatformImage(getReview(slug)!.review), `${slug} needs its own sourced image`).toBeDefined();
+    const image = reviewPlatformImage(getReview(slug)!.review);
+    expect(image, `${slug} needs its own branded review cover`).toBeDefined();
+    expect(image!.isReviewCover).toBe(true);
+    expect([image!.width, image!.height]).toEqual([1200, 630]);
   }
 });
 
@@ -72,9 +75,9 @@ test("retail, country and institutional pages render the shared opening and matc
       if (image) {
         await page.locator('.br-opening-image img').scrollIntoViewIfNeeded();
         await expect.poll(() => page.locator('.br-opening-image img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(image.width);
-        await expect(page.locator('.br-opening-image figcaption')).toContainText(`Image: ${image.credit ?? review.broker.name}`);
+        await expect(page.locator('.br-opening-image figcaption')).toContainText(image.isReviewCover ? 'Cover: Devin Forex' : `Image: ${image.credit ?? review.broker.name}`);
         await expect(page.locator('.br-opening-image img')).toHaveAttribute('alt', image.alt);
-        await expect(page.locator('.br-opening-image figcaption a').first()).toHaveAttribute('href', image.sourceUrl);
+        await expect(page.locator('.br-opening-image figcaption a').first()).toHaveAttribute('href', image.isReviewCover ? '/reviews' : image.sourceUrl);
       }
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", indexable ? "index, follow" : "noindex, follow");
       if (slug !== "exness") await expect(page.locator('[data-illustrative-cost]')).toContainText(`Not a measured ${review.broker.name} quote`);

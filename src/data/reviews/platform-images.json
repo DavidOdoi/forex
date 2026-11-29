@@ -4,43 +4,52 @@
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/exness-terminal-preview.webp",
-    "title": "Exness Terminal preview",
-    "width": 992,
-    "height": 660,
-    "alt": "Exness Terminal preview showing a trading chart and order-entry panel on a laptop",
+    "src": "/images/reviews/covers/exness-review-cover.webp",
+    "title": "Exness Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "Exness review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.exness.com/trading-platforms/",
     "publisherHost": "exness.com",
-    "evidenceSourceId": "global-platforms"
+    "evidenceSourceId": "global-platforms",
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.exness.com/"
   },
   {
     "slug": "etoro",
-    "title": "eToro platform preview",
-    "alt": "eToro product preview with watchlists, a trading chart, alerts and portfolio panels",
+    "title": "eToro Review 2026",
+    "alt": "eToro review cover with the broker logo and Devin Forex branding",
     "scopes": [
       "Global"
     ],
     "publisherHost": "etoro.com",
-    "src": "/images/reviews/etoro-platform-preview.webp",
-    "width": 768,
-    "height": 672,
+    "src": "/images/reviews/covers/etoro-review-cover.webp",
+    "width": 1200,
+    "height": 630,
     "sourceUrl": "https://www.etoro.com/",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.etoro.com/"
   },
   {
     "slug": "pepperstone",
-    "title": "Pepperstone Australia platform preview",
-    "alt": "Pepperstone Australia product image showing a forex chart and order controls on a laptop",
+    "title": "Pepperstone Review 2026",
+    "alt": "Pepperstone review cover with the broker logo and Devin Forex branding",
     "scopes": [
       "Global",
       "Australia"
     ],
     "publisherHost": "pepperstone.com",
-    "src": "/images/reviews/pepperstone-platform-preview.webp",
-    "width": 1024,
-    "height": 767,
+    "src": "/images/reviews/covers/pepperstone-review-cover.webp",
+    "width": 1200,
+    "height": 630,
     "sourceUrl": "https://pepperstone.com/en-au",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://pepperstone.com/en"
   },
   {
     "slug": "afterprime",
@@ -77,255 +86,304 @@
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/fusion-markets-tradingview-preview.webp",
-    "title": "Fusion Markets TradingView platform preview",
-    "width": 658,
-    "height": 388,
-    "alt": "Fusion Markets review: official TradingView illustration showing desktop and mobile forex charts",
+    "src": "/images/reviews/covers/fusion-markets-review-cover.webp",
+    "title": "Fusion Markets Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "Fusion Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://fusionmarkets.com/Platforms/TradingView",
     "publisherHost": "fusionmarkets.com",
-    "evidenceSourceId": "fusion-tradingview"
+    "evidenceSourceId": "fusion-tradingview",
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://fusionmarkets.com/"
   },
   {
     "slug": "xm",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/xm-platform-preview.webp",
-    "title": "XM MetaTrader 5 platform preview",
+    "src": "/images/reviews/covers/xm-review-cover.webp",
+    "title": "XM Review 2026",
     "width": 1200,
-    "height": 469,
-    "alt": "XM MetaTrader 5 preview with a desktop price chart and mobile market quotes",
+    "height": 630,
+    "alt": "XM review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.xm.com/platforms",
     "publisherHost": "xm.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.xm.com/mt5"
   },
   {
     "slug": "ic-markets",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/ic-markets-platform-preview.webp",
-    "title": "IC Markets MetaTrader 5 platform preview",
-    "width": 892,
-    "height": 593,
-    "alt": "IC Markets MT5 product illustration showing desktop and laptop charting and order windows",
+    "src": "/images/reviews/covers/ic-markets-review-cover.webp",
+    "title": "IC Markets Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "IC Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.icmarkets.com/global/en/forex-trading-platform-metatrader/metatrader-5",
     "publisherHost": "icmarkets.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.ic.com/en/forex-trading-platform-metatrader/metatrader-5"
   },
   {
     "slug": "ig",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/ig-platform-preview.webp",
-    "title": "IG trading platforms preview",
+    "src": "/images/reviews/covers/ig-review-cover.webp",
+    "title": "IG Review 2026",
     "width": 1200,
-    "height": 587,
-    "alt": "IG platform illustration showing three desktop trading screens with price charts and dealing panels",
+    "height": 630,
+    "alt": "IG review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.ig.com/en/trading-platforms",
     "publisherHost": "ig.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.ig.com/en/trading-platforms"
   },
   {
     "slug": "fp-markets",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/fp-markets-platform-preview.webp",
-    "title": "FP Markets MetaTrader 5 preview",
-    "width": 760,
-    "height": 407,
-    "alt": "FP Markets MT5 product illustration showing trading charts and quotes on a tablet",
+    "src": "/images/reviews/covers/fp-markets-review-cover.webp",
+    "title": "FP Markets Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "FP Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.fpmarkets.com/platforms/",
     "publisherHost": "fpmarkets.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.fpmarkets.com/platforms/"
   },
   {
     "slug": "capital-com",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/capital-com-platform-preview.webp",
-    "title": "Capital.com web platform preview",
+    "src": "/images/reviews/covers/capital-com-review-cover.webp",
+    "title": "Capital.com Review 2026",
     "width": 1200,
-    "height": 848,
-    "alt": "Capital.com web trading interface with a market watchlist and price chart",
+    "height": 630,
+    "alt": "Capital.com review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://capital.com/en-int",
     "publisherHost": "capital.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://capital.com/en-int"
   },
   {
     "slug": "hantec-markets",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/hantec-markets-platform-preview.webp",
-    "title": "Hantec Markets MetaTrader 5 preview",
+    "src": "/images/reviews/covers/hantec-markets-review-cover.webp",
+    "title": "Hantec Markets Review 2026",
     "width": 1200,
-    "height": 667,
-    "alt": "Hantec Markets MT5 desktop screenshot showing multiple trading charts and market quotes",
+    "height": 630,
+    "alt": "Hantec Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://hmarkets.com/",
     "publisherHost": "hmarkets.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://hmarkets.com/"
   },
   {
     "slug": "plus500",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/plus500-platform-preview.webp",
-    "title": "Plus500 CFD platform preview",
-    "width": 1022,
-    "height": 880,
-    "alt": "Plus500 CFD platform illustration showing a desktop trading screen, market watchlist and mobile app",
+    "src": "/images/reviews/covers/plus500-review-cover.webp",
+    "title": "Plus500 Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "Plus500 review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://cdn-main.plus500.com/en/",
     "publisherHost": "cdn-main.plus500.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://cdn-main.plus500.com/en/"
   },
   {
     "slug": "oanda",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/oanda-platform-preview.webp",
-    "title": "OANDA US platform preview",
-    "width": 939,
-    "height": 752,
-    "alt": "OANDA US product illustration with forex charts and quotes on a desktop, tablet and phone",
+    "src": "/images/reviews/covers/oanda-review-cover.webp",
+    "title": "OANDA Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "OANDA review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.oanda.com/us-en/trading/platforms/",
     "publisherHost": "oanda.com",
     "evidenceSourceId": null,
-    "caption": "US product illustration; platform availability varies by entity. Not our live-account test."
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.oanda.com/us-en/trading/platforms/"
   },
   {
     "slug": "tickmill",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/tickmill-platform-preview.webp",
-    "title": "Tickmill MetaTrader 4 preview",
-    "width": 686,
-    "height": 441,
-    "alt": "Tickmill MT4 product illustration with trading charts and order controls on a laptop and phone",
+    "src": "/images/reviews/covers/tickmill-review-cover.webp",
+    "title": "Tickmill Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "Tickmill review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.tickmill.com/trading-platforms",
     "publisherHost": "tickmill.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.tickmill.com/trading-platforms/mt4"
   },
   {
     "slug": "cmc-markets",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/cmc-markets-platform-preview.webp",
-    "title": "CMC Markets trading platform preview",
-    "width": 569,
-    "height": 358,
-    "alt": "CMC Markets web platform screenshot with a market watchlist, gold chart and order controls",
+    "src": "/images/reviews/covers/cmc-markets-review-cover.webp",
+    "title": "CMC Markets Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "CMC Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.cmcmarkets.com/en/trading-platforms",
     "publisherHost": "cmcmarkets.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.cmcmarkets.com/en/trading-platforms"
   },
   {
     "slug": "xtb",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/xtb-platform-preview.webp",
-    "title": "XTB mobile app preview",
-    "width": 558,
-    "height": 622,
-    "alt": "XTB mobile app illustration showing a watchlist with share and gold market quotes",
+    "src": "/images/reviews/covers/xtb-review-cover.webp",
+    "title": "XTB Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "XTB review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.xtb.com/int",
     "publisherHost": "xtb.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.xtb.com/en"
   },
   {
     "slug": "interactive-brokers",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/interactive-brokers-platform-preview.webp",
-    "title": "Interactive Brokers IBKR Desktop preview",
+    "src": "/images/reviews/covers/interactive-brokers-review-cover.webp",
+    "title": "Interactive Brokers Review 2026",
     "width": 1200,
-    "height": 709,
-    "alt": "Interactive Brokers IBKR Desktop product illustration with a price chart, market data and order panel on a laptop",
+    "height": 630,
+    "alt": "Interactive Brokers review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.interactivebrokers.com/en/trading/ibkr-desktop.php",
     "publisherHost": "interactivebrokers.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.interactivebrokers.com/en/trading/ibkr-desktop.php"
   },
   {
     "slug": "avatrade",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/avatrade-platform-preview.webp",
-    "title": "AvaTrade WebTrader preview",
-    "width": 760,
-    "height": 567,
-    "alt": "AvaTrade WebTrader product illustration showing a watchlist, price charts and dealing controls",
+    "src": "/images/reviews/covers/avatrade-review-cover.webp",
+    "title": "AvaTrade Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "AvaTrade review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.avatrade.com/",
     "publisherHost": "avatrade.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.avatrade.com/trading-platforms"
   },
   {
     "slug": "blackbull-markets",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/blackbull-markets-platform-preview.webp",
-    "title": "BlackBull Markets TradingView preview",
-    "width": 757,
-    "height": 403,
-    "alt": "BlackBull Markets illustration with desktop TradingView charts and a mobile market watchlist",
+    "src": "/images/reviews/covers/blackbull-markets-review-cover.webp",
+    "title": "BlackBull Markets Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "BlackBull Markets review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://blackbull.com/en/",
     "publisherHost": "blackbull.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://blackbull.com/en/platforms/"
   },
   {
     "slug": "z-forex",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/z-forex-platform-preview.webp",
-    "title": "ZForex MetaTrader 5 preview",
-    "width": 1000,
-    "height": 982,
-    "alt": "ZForex MT5 product illustration showing a desktop forex price chart and market quotes",
+    "src": "/images/reviews/covers/z-forex-review-cover.webp",
+    "title": "ZForex Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "ZForex review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://zforex.com/trading-platforms/metatrader-5/",
     "publisherHost": "zforex.com",
-    "evidenceSourceId": null
+    "evidenceSourceId": null,
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://zforex.com/trading-platforms/metatrader-5/"
   },
   {
     "slug": "trading-com",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/trading-com-platform-preview.webp",
-    "title": "Trading.com US mobile platform preview",
+    "src": "/images/reviews/covers/trading-com-review-cover.webp",
+    "title": "Trading.com Review 2026",
     "width": 1200,
-    "height": 675,
-    "alt": "Trading.com US product illustration showing its branded mobile trading platform",
+    "height": 630,
+    "alt": "Trading.com review cover with the broker logo and Devin Forex branding",
     "sourceUrl": "https://www.trading.com/us/",
     "publisherHost": "trading.com",
     "evidenceSourceId": null,
-    "caption": "US product illustration; platform availability varies by entity. Not our live-account test."
+    "isReviewCover": true,
+    "credit": "Devin Forex",
+    "logoSourceUrl": "https://www.trading.com/us/platforms"
   },
   {
     "slug": "aafx-trading",
     "scopes": [
       "Global"
     ],
-    "src": "/images/reviews/aafx-trading-cftc-notice.webp",
-    "title": "AAFX Trading entry on the CFTC RED List",
-    "width": 589,
-    "height": 472,
-    "alt": "CFTC RED List entry for AAFX Trading showing the 25 April 2017 listing date, U.S. registration warning and limitation statement",
+    "src": "/images/reviews/covers/aafx-trading-review-cover.webp",
+    "title": "AAFX Trading Review 2026",
+    "width": 1200,
+    "height": 630,
+    "alt": "AAFX Trading review cover with the broker name and Devin Forex branding",
     "sourceUrl": "https://www.cftc.gov/REDlist/node/220641",
     "publisherHost": "cftc.gov",
     "evidenceSourceId": "aafx-red",
-    "credit": "CFTC",
-    "caption": "Public regulatory record, captured 29 November 2026. The CFTC states that listing does not establish a legal violation. Not a platform test."
+    "credit": "Devin Forex",
+    "isReviewCover": true
   }
 ]

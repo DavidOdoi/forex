@@ -15,6 +15,8 @@ export interface ReviewMediaAsset {
   evidenceSourceId: string | null;
   credit?: string;
   caption?: string;
+  isReviewCover?: boolean;
+  logoSourceUrl?: string;
 }
 
 export const reviewMediaAssets: ReviewMediaAsset[] = assets;

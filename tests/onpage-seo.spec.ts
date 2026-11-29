@@ -90,9 +90,9 @@ test("essential review content is server rendered with valid headings, anchors a
     await expect(page.locator("#safety")).toContainText("licence number not displayed");
     await expect(page.locator("#platforms")).toContainText(/forex, metals/i);
     const platformImage = page.locator("#key-data .br-opening-image img");
-    await expect(platformImage).toHaveAttribute("alt", /Exness Terminal.*chart.*order-entry/);
-    await expect(platformImage).toHaveAttribute("width", "992");
-    await expect(platformImage).toHaveAttribute("height", "660");
+    await expect(platformImage).toHaveAttribute("alt", /Exness review cover.*broker logo.*Devin Forex/);
+    await expect(platformImage).toHaveAttribute("width", "1200");
+    await expect(platformImage).toHaveAttribute("height", "630");
     await expect(platformImage).toHaveAttribute("loading", "eager");
     await expect(platformImage).toHaveAttribute("fetchpriority", "high");
     await expect(page.locator("main .br-platform-image")).toHaveCount(1);
@@ -106,10 +106,10 @@ test("essential review content is server rendered with valid headings, anchors a
     });
     expect(openingOrder).toBe(true);
     await platformImage.scrollIntoViewIfNeeded();
-    await expect.poll(() => platformImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(992);
-    await expect(page.locator("#key-data figcaption")).toContainText("Product illustration, not our live-account test");
-    await expect(page.locator('#key-data figcaption a[href="https://www.exness.com/trading-platforms/"]')).toHaveText("Image: Exness");
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/images\/reviews\/exness-terminal-preview\.webp$/);
+    await expect.poll(() => platformImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(1200);
+    await expect(page.locator("#key-data figcaption")).toContainText("Cover: Devin Forex");
+    await expect(page.locator('#key-data figcaption a').filter({ hasText: 'Exness' })).toHaveText("Exness");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/images\/reviews\/covers\/exness-review-cover\.webp$/);
     const validation = await page.evaluate(() => {
       const ids = [...document.querySelectorAll('[id]')].map(el => el.id);
       const headings = [...document.querySelectorAll('main h1, main h2, main h3')].filter(el => !el.closest('dialog')).map(el => Number(el.tagName[1]));
