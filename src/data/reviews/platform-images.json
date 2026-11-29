@@ -85,5 +85,89 @@
     "sourceUrl": "https://fusionmarkets.com/Platforms/TradingView",
     "publisherHost": "fusionmarkets.com",
     "evidenceSourceId": "fusion-tradingview"
+  },
+  {
+    "slug": "xm",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/xm-platform-preview.webp",
+    "title": "XM MetaTrader 5 platform preview",
+    "width": 1200,
+    "height": 469,
+    "alt": "XM MetaTrader 5 preview with a desktop price chart and mobile market quotes",
+    "sourceUrl": "https://www.xm.com/platforms",
+    "publisherHost": "xm.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "ic-markets",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/ic-markets-platform-preview.webp",
+    "title": "IC Markets MetaTrader 5 platform preview",
+    "width": 892,
+    "height": 593,
+    "alt": "IC Markets MT5 product illustration showing desktop and laptop charting and order windows",
+    "sourceUrl": "https://www.icmarkets.com/global/en/forex-trading-platform-metatrader/metatrader-5",
+    "publisherHost": "icmarkets.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "ig",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/ig-platform-preview.webp",
+    "title": "IG trading platforms preview",
+    "width": 1200,
+    "height": 587,
+    "alt": "IG platform illustration showing three desktop trading screens with price charts and dealing panels",
+    "sourceUrl": "https://www.ig.com/en/trading-platforms",
+    "publisherHost": "ig.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "fp-markets",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/fp-markets-platform-preview.webp",
+    "title": "FP Markets MetaTrader 5 preview",
+    "width": 760,
+    "height": 407,
+    "alt": "FP Markets MT5 product illustration showing trading charts and quotes on a tablet",
+    "sourceUrl": "https://www.fpmarkets.com/platforms/",
+    "publisherHost": "fpmarkets.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "capital-com",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/capital-com-platform-preview.webp",
+    "title": "Capital.com web platform preview",
+    "width": 1200,
+    "height": 848,
+    "alt": "Capital.com web trading interface with a market watchlist and price chart",
+    "sourceUrl": "https://capital.com/en-int",
+    "publisherHost": "capital.com",
+    "evidenceSourceId": null
+  },
+  {
+    "slug": "hantec-markets",
+    "scopes": [
+      "Global"
+    ],
+    "src": "/images/reviews/hantec-markets-platform-preview.webp",
+    "title": "Hantec Markets MetaTrader 5 preview",
+    "width": 1200,
+    "height": 667,
+    "alt": "Hantec Markets MT5 desktop screenshot showing multiple trading charts and market quotes",
+    "sourceUrl": "https://hmarkets.com/",
+    "publisherHost": "hmarkets.com",
+    "evidenceSourceId": null
   }
 ]
