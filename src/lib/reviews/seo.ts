@@ -6,6 +6,16 @@ import { flowFaqs } from "./flow";
 import { isReviewPublished } from "./publication";
 import { isReviewSearchable } from "./search";
 import { reviewPlatformImage } from "./media";
+import { isSelectedReviewSlug } from "./selection";
+import { reviewHref } from "./urls";
+
+// Actual substantive shared-review update, documented by commit 5ec99af. Do
+// not substitute today's date or alter the dates of the underlying source checks.
+const sharedReviewContentUpdatedAt = "2026-11-29";
+export function reviewContentModifiedAt(review: BrokerReview) {
+  return [review.publication?.updatedAt, isSelectedReviewSlug(review.broker.slug) ? sharedReviewContentUpdatedAt : null]
+    .filter((date): date is string => Boolean(date)).sort().at(-1) ?? null;
+}
 
 export function reviewHeading(review: BrokerReview): string {
   const year = review.sources.map(source => source.checkedAt).sort().at(-1)?.slice(0, 4);
@@ -14,9 +24,7 @@ export function reviewHeading(review: BrokerReview): string {
   return `${review.broker.name} Review${year ? ` ${year}` : ""}: Fees, Accounts, Withdrawals & Safety`;
 }
 export function reviewUrl(review: BrokerReview): string {
-  const url = new URL(`/reviews/${review.broker.slug}`, siteOrigin);
-  if (review.jurisdiction && review.jurisdiction !== "Global") url.searchParams.set("country", review.jurisdiction);
-  return url.href;
+  return new URL(reviewHref(review.broker.slug, review.jurisdiction ?? undefined), siteOrigin).href;
 }
 export function reviewMetadata(review: BrokerReview, deploymentIndexable = indexable): Metadata {
   const published = isReviewPublished(review);
@@ -59,7 +67,7 @@ export function reviewStructuredData(review: BrokerReview) {
   })) });
   if (isReviewPublished(review)) graph.push({
     "@type": "Article", "@id": `${url}#article`, headline: reviewHeading(review), url,
-    datePublished: review.publication!.publishedAt, dateModified: review.publication!.updatedAt,
+    datePublished: review.publication!.publishedAt, dateModified: reviewContentModifiedAt(review),
     author: { "@type": "Person", name: review.author!.name, url: new URL(review.author!.profileUrl!, siteOrigin).href },
     publisher: { "@type": "Organization", "@id": `${siteOrigin}/#organization`, name: "Devin Forex", url: siteOrigin },
     mainEntityOfPage: url, inLanguage: "en",
@@ -71,6 +79,6 @@ export function reviewStructuredData(review: BrokerReview) {
 
 export function reviewSitemapEntries(reviews: BrokerReview[]) {
   return [...new Map(reviews.filter(isReviewSearchable).map(review => [reviewUrl(review), {
-    url: reviewUrl(review), ...(review.publication?.updatedAt ? { lastModified: review.publication.updatedAt } : {}),
+    url: reviewUrl(review), ...(reviewContentModifiedAt(review) ? { lastModified: reviewContentModifiedAt(review)! } : {}),
   }])).values()];
 }

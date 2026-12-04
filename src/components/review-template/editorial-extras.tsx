@@ -4,12 +4,14 @@ import { isReviewPublished } from "@/lib/reviews/publication";
 import { isVisibleReviewHref } from "@/lib/reviews/visibility";
 import { isSelectedReviewSlug, reviewAvailabilityDate, reviewAvailabilityDates } from "@/lib/reviews/selection";
 import { reviewComparisonRows } from "@/lib/reviews/enhancements";
+import { reviewContentModifiedAt } from "@/lib/reviews/seo";
 
 export function EditorialAccountability({ review }: { review: BrokerReview }) {
+  const modifiedAt = reviewContentModifiedAt(review);
   const date = (value: string | null | undefined) => value ? new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "Not published";
   return <aside className="br-accountability" aria-label="Editorial accountability">
     <p>{review.author ? <>By {review.author.profileUrl ? <Link href={review.author.profileUrl}>{review.author.name}</Link> : review.author.name}</> : "Author not assigned"}{review.factChecker && <> · Reviewed by {review.factChecker.name}</>}</p>
-    <p>{isReviewPublished(review) ? `Published: ${date(review.publication?.publishedAt)}` : isSelectedReviewSlug(review.broker.slug) ? `Available on site: ${date(reviewAvailabilityDates[review.broker.slug] ?? reviewAvailabilityDate)}` : "Not published"}{review.publication?.updatedAt && <> · Substantive update: <time dateTime={review.publication.updatedAt}>{date(review.publication.updatedAt)}</time></>}</p>
+    <p>{isReviewPublished(review) ? `Published: ${date(review.publication?.publishedAt)}` : isSelectedReviewSlug(review.broker.slug) ? `Available on site: ${date(reviewAvailabilityDates[review.broker.slug] ?? reviewAvailabilityDate)}` : "Not published"}{modifiedAt && <> · Substantive update: <time dateTime={modifiedAt}>{date(modifiedAt)}</time></>}</p>
   </aside>;
 }
 

@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown, CircleHelp, Globe2, X } from "lucide-react";
 import type { BrokerReview, ReviewField } from "@/lib/reviews/types";
 import { Finding } from "./finding";
 import { useRouter } from "next/navigation";
+import { reviewHref } from "@/lib/reviews/urls";
 export const sectionLinks = [
   ["key-data", "Key data"],
   ["fees", "Fees"],
@@ -126,7 +127,7 @@ export function CountryScope({ current, countries = [], slug }: { current?: stri
     <div className="review-country">
       <label htmlFor="review-country"><Globe2 size={16} />Country / entity profile</label>
       <div>
-        <select id="review-country" value={current ?? ""} onChange={e => router.push(`/reviews/${slug}?country=${encodeURIComponent(e.target.value)}`)} disabled={!countries.length}>
+        <select id="review-country" value={current ?? ""} onChange={e => router.push(reviewHref(slug, e.target.value))} disabled={!countries.length}>
           {!countries.length && <option value="">Country not yet established</option>}
           {countries.map(c => <option key={c}>{c}</option>)}
         </select>

@@ -30,6 +30,17 @@ export function deploymentAllowsIndexing(environment: string | undefined): boole
   return environment !== "preview" && environment !== "development";
 }
 export const indexable = deploymentAllowsIndexing(process.env.VERCEL_ENV);
+// Production deployment aliases must consolidate on the public custom domain.
+// Preview deployments remain independently accessible with their noindex rules.
+export function productionAliasRedirects(environment: string | undefined, origin = siteOrigin) {
+  if (environment !== "production" || new URL(origin).hostname.endsWith(".vercel.app")) return [];
+  return [{
+    source: "/:path*",
+    has: [{ type: "host" as const, value: ".+\\.vercel\\.app" }],
+    destination: `${origin}/:path*`,
+    permanent: true,
+  }];
+}
 export function canonical(path: string) {
   return { canonical: new URL(path, siteOrigin).href };
 }

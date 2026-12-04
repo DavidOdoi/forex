@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { productionAliasRedirects } from "./src/lib/site";
 const nextConfig: NextConfig = {
   async redirects() {
-    return [{ source: "/prop-firm-consistency-calculator", destination: "/calculators/prop-firm-consistency-calculator", permanent: true }, { source: "/tools/forex-position-size-calculator", destination: "/calculators/forex-lot-size-calculator", permanent: true }];
+    return [...productionAliasRedirects(process.env.VERCEL_ENV), { source: "/prop-firm-consistency-calculator", destination: "/calculators/prop-firm-consistency-calculator", permanent: true }, { source: "/tools/forex-position-size-calculator", destination: "/calculators/forex-lot-size-calculator", permanent: true }];
   },
   async headers() {
     return [

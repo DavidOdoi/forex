@@ -25,6 +25,8 @@ import { applyZForexResearch } from "./z-forex";
 import { applyTradingComResearch } from "./trading-com";
 import { applyTrustpilotSnapshot } from "./trustpilot";
 import { reviewPartnerDestination } from "../partners";
+import { reviewHref } from "./urls";
+export { reviewHref } from "./urls";
 
 export const researchEntries: ResearchEntry[] = raw.entries.map(entry => ({ ...entry, providerType: Object.hasOwn(providerLabels, entry.providerType) ? entry.providerType as ProviderType : "other" }));
 export const researchInventory = { total: raw.inputEntries, retail: raw.retailEntries, separate: raw.separateProviderEntries };
@@ -58,9 +60,6 @@ export function relatedReviewLinks(slug: string, country = GLOBAL_SCOPE) {
 }
 export function reviewCountries(slug: string): string[] {
   return [GLOBAL_SCOPE, ...new Set(internationalEntities.filter(e => e.slug === slug).map(e => e.country))];
-}
-export function reviewHref(slug: string, country?: string): string {
-  return `/reviews/${slug}${country ? `?country=${encodeURIComponent(country)}` : ""}`;
 }
 export function getReview(slug: string, requestedCountry?: string) {
   const research = researchEntries.find(e => e.slug === slug);
