@@ -19,6 +19,7 @@ export const publicPaths = [
   "/insights",
   "/about",
   "/best-brokers",
+  "/best-forex-trading-platforms",
   "/find-my-broker",
   "/authors/david-odoi",
   "/forex-brokers",

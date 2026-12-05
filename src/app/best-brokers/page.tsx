@@ -1,5 +1,6 @@
 import { BrokerRecommendations } from "@/components/broker-recommendations/broker-recommendations";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { canonical, indexable } from "@/lib/site";
 export const metadata: Metadata = {
   ...{
@@ -36,6 +37,7 @@ export default function Page() {
         accent="brokers"
         text={brokerResearchNotice}
       ><BrokerRecommendations /></PageHero>
+      <section className="mx-auto max-w-7xl px-6 pb-10"><h2 className="mb-3 text-2xl font-semibold">Comparing platforms as a US resident?</h2><p className="text-lg leading-relaxed"><Link className="underline underline-offset-4" href="/best-forex-trading-platforms">Compare five US forex trading platforms</Link> by software, account costs and state eligibility, including OANDA, tastyfx and thinkorswim.</p></section>
       <section className="mx-auto grid max-w-7xl gap-6 px-6 pb-12 md:grid-cols-2">
         {brokers.map((b) => (
           <BrokerCard key={b.slug} b={b} reviewHref={visibleReviewHref(b.slug)} />

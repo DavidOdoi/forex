@@ -9,6 +9,7 @@ const linkGroups = [
     links: [
       { label: "Broker reviews", href: "/reviews" },
       { label: "Compare brokers", href: "/best-brokers" },
+      { label: "US forex platforms", href: "/best-forex-trading-platforms" },
       { label: "Find my broker", href: "/find-my-broker" },
     ],
   },

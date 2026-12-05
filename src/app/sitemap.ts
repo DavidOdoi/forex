@@ -9,6 +9,7 @@ import { calculatorsIndexable } from "@/lib/calculators/seo";
 import { hubPaths, editorialDate } from "@/lib/metals/content";
 import { metalsIndexable } from "@/lib/metals/seo";
 import { countryGuideSitemapEntries } from "@/lib/country-guides/seo";
+import { platformPath, platformDate } from "@/lib/us-platforms/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -23,5 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   if (metalsIndexable) entries.push(...hubPaths.map(path => ({ url: siteOrigin + path, lastModified: editorialDate })));
   entries.push(...countryGuideSitemapEntries());
+  if (indexable) entries.push({ url:siteOrigin+platformPath,lastModified:platformDate });
   return [...new Map(entries.map(entry => [entry.url, entry])).values()];
 }
