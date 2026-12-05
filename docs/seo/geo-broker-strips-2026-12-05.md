@@ -24,3 +24,7 @@ Commercial text on the affected metals, prop-firm and About pages now acknowledg
 ## Verification
 
 Production compilation/TypeScript, ESLint and 56 targeted tests passed. Checks cover all 249 country codes, unavailable-country handling, source expiry, country restrictions, affiliate/ordinary destinations, shared lookups and manual preferences, both placements across article templates, keyboard access, all 123 indexable sitemap destinations, all 29 exact calculator intro/Quick Answer replacements, responsive calculator pages at four widths, and 36 review routes under the 1,800-word limit (maximum 1,799). Signup and affiliate destinations were inspected as links; no signup was submitted or affiliate link clicked.
+
+Production browser checks also passed: automatic detection used one shared request; both placements updated together; Uganda displayed three Open buttons with the correct Exness partner link/disclosure; France received reviewed brokers without a country article; the choice persisted between articles; India retained guidance without account buttons; and changing the strip's country left the article canonical unchanged. No browser JavaScript errors were recorded.
+
+The prior API text-mark and action-label fields remain populated for older clients during deployment. The new strip uses the actual logos and a consistent Open label. Seven focused tests and a fresh production build/ESLint check passed after this compatibility addition.

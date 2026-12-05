@@ -18,6 +18,8 @@ test("all 249 country codes use reviewed brokers and sourced destinations indepe
       expect(["aafx-trading", "z-forex"]).not.toContain(broker.slug);
       expect(broker.reviewUrl).toBe(`/reviews/${broker.slug}`);
       expect(broker.logo).toBe(`/images/broker-logos/${broker.slug}.webp`);
+      expect(broker.mark.length).toBeGreaterThan(0);
+      expect(broker.offer!.action).toBe("Open");
       expect(new URL(broker.offer!.url).protocol).toBe("https:");
       expect(new URL(broker.offer!.sourceUrl).protocol).toBe("https:");
       expect(Date.parse(broker.offer!.checkedAt)).toBeLessThanOrEqual(Date.parse(date));

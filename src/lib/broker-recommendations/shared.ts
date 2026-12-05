@@ -9,8 +9,8 @@ export function countryName(code: string | null) {
   return code ? countryNames[code as keyof typeof countryNames] ?? null : null;
 }
 export type BrokerSuggestion = {
-  slug: string; name: string; reviewUrl: string; focus: string; logo: string;
-  offer: { url: string; sourceUrl: string; checkedAt: string; isAffiliate: boolean; kind: "application" | "website" } | null;
+  slug: string; name: string; reviewUrl: string; focus: string; logo: string; mark: string;
+  offer: { url: string; action: "Open"; sourceUrl: string; checkedAt: string; isAffiliate: boolean; kind: "application" | "website" } | null;
 };
 export type BrokerRecommendationsData = {
   country: string | null; countryName: string | null; source: "automatic" | "selected" | "unavailable";

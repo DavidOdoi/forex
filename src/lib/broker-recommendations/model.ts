@@ -32,26 +32,26 @@ function https(value: string | null | undefined) {
 }
 function opening(slug: string, country: string | null, asOf: string): BrokerSuggestion["offer"] {
   const regional = country ? regionalOffers[country]?.find(o => o.slug === slug) : undefined;
-  if (regional && recent(regional.checkedAt, asOf) && https(regional.url)) return { ...regional, isAffiliate: false, kind: regional.action === "Open account" ? "application" : "website" };
+  if (regional && recent(regional.checkedAt, asOf) && https(regional.url)) return { ...regional, action: "Open", isAffiliate: false, kind: regional.action === "Open account" ? "application" : "website" };
   const review = reviews.get(slug)!;
   // EEA readers must not be sent to IC Markets' offshore application.
   if (slug === "ic-markets" && country && eea.has(country)) {
     if (country === "BE") return null;
     const source = review.sources.find(s => s.id === "ic-eu-accounts" && isValidSource(s));
-    return source && recent(source.checkedAt, asOf) ? { url: new URL(source.url).origin + "/", sourceUrl: source.url, checkedAt: source.checkedAt, isAffiliate: false, kind: "website" } : null;
+    return source && recent(source.checkedAt, asOf) ? { url: new URL(source.url).origin + "/", action: "Open", sourceUrl: source.url, checkedAt: source.checkedAt, isAffiliate: false, kind: "website" } : null;
   }
   // The recorded FP Markets application explicitly chooses Saint Lucia. An
   // EEA visitor instead starts at the official site and its residency routing.
   const url = country && eea.has(country) && slug === "fp-markets" ? null : accountOpeningHref(review);
   const source = review.sources.find(s => review.accountOpening.sourceIds.includes(s.id) && isValidSource(s));
   if (url && source && review.accountOpening.checkedAt && recent(review.accountOpening.checkedAt, asOf)) return {
-    url, sourceUrl: source.url, checkedAt: review.accountOpening.checkedAt, isAffiliate: review.accountOpening.isAffiliate, kind: "application",
+    url, action: "Open", sourceUrl: source.url, checkedAt: review.accountOpening.checkedAt, isAffiliate: review.accountOpening.isAffiliate, kind: "application",
   };
   // Without a verified standalone application, use the evidenced official
   // website and its own country selector. Never invent a registration URL.
   const website = https(review.broker.website);
   const websiteSource = website && review.sources.find(s => isValidSource(s) && new URL(s.url).hostname.replace(/^www\./, "") === new URL(website).hostname.replace(/^www\./, "") && recent(s.checkedAt, asOf));
-  return website && websiteSource ? { url: new URL(website).origin + "/", sourceUrl: websiteSource.url, checkedAt: websiteSource.checkedAt, isAffiliate: false, kind: "website" } : null;
+  return website && websiteSource ? { url: new URL(website).origin + "/", action: "Open", sourceUrl: websiteSource.url, checkedAt: websiteSource.checkedAt, isAffiliate: false, kind: "website" } : null;
 }
 export function brokerRecommendations(code: string | null, source: BrokerRecommendationsData["source"] = "unavailable", asOf = new Date().toISOString().slice(0, 10), excludeBroker?: string): BrokerRecommendationsData {
   const country = countryCode(code), profile = country ? countryResearch[country] : undefined;
@@ -63,7 +63,9 @@ export function brokerRecommendations(code: string | null, source: BrokerRecomme
   const subjects = profile?.guidanceOnly ? [] : profile ? profile.brokers.filter(slug => available.includes(slug)) : country === "CA" ? pool.filter(slug => ["oanda", "interactive-brokers"].includes(slug)) : pool;
   const brokers = subjects.flatMap(slug => {
     const review = reviews.get(slug); if (!review) return [];
-    return [{ slug, name: review.broker.name, reviewUrl: `/reviews/${slug}`, focus: focus[slug] ?? "Account features & trading fees", logo: `/images/broker-logos/${slug}.webp`, offer: country ? opening(slug, country, asOf) : null }];
+    // Keep the prior text mark/action fields for visitors whose older client
+    // remains open during deployment. New strips render the actual logo.
+    return [{ slug, name: review.broker.name, reviewUrl: `/reviews/${slug}`, focus: focus[slug] ?? "Account features & trading fees", logo: `/images/broker-logos/${slug}.webp`, mark: review.broker.name.slice(0, 2), offer: country ? opening(slug, country, asOf) : null }];
   }).filter(broker => broker.offer || !country).slice(0, 3);
   return { country, countryName: countryName(country), source: country ? source : "unavailable", mode: profile?.guidanceOnly ? "guidance" : profile ? "regional" : country ? "research" : "neutral", guide: profile?.guide ?? null, brokers };
 }
