@@ -202,7 +202,7 @@ test("all tool pages fit small phones through desktop without browser errors", a
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} at ${width}`).toBe(true);
       expect(await page.locator("main").evaluate(node => getComputedStyle(node).backgroundColor)).toBe("rgb(255, 255, 255)");
       if (path !== "/tools") {
-        expect(await page.locator('article p, [data-calculator] p:not([class*="resultEyebrow"]):not([data-result]), article td, article th').evaluateAll(nodes => [...new Set(nodes.map(node => getComputedStyle(node).fontSize))])).toEqual(["18px"]);
+        expect(await page.locator('article p, [data-calculator] p:not([class*="resultEyebrow"]):not([data-result]), article td, article th').evaluateAll(nodes => [...new Set(nodes.filter(node => !node.closest('[data-broker-discovery]')).map(node => getComputedStyle(node).fontSize))])).toEqual(["18px"]);
         if (width < 800) {
           const jump = page.getByRole("main").getByRole("link", { name: /View (calculation|scenario result|lot size|pip value|margin estimate|net profit or loss|risk and reward|break-even price|swap estimate|lot conversion|simulation result|Kelly analysis|Fibonacci levels|pivot points)/, exact: true });
           await expect(jump).toHaveCSS("color", "rgb(255, 255, 255)");

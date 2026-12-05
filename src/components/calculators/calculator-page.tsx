@@ -1,6 +1,7 @@
 import { isCostKind } from "@/lib/calculators/cost-workbench";
 import { BrokerRecommendations } from "@/components/broker-recommendations/broker-recommendations";
 import Link from "next/link";
+import { Fragment } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { calculators, toolPath, type CalculatorDefinition, type Inline } from "@/lib/calculators/catalog";
 import { calculatorSchema } from "@/lib/calculators/seo";
@@ -40,13 +41,13 @@ export function CalculatorPage({ tool }: { tool: CalculatorDefinition }) {
         <aside className={styles.contents}><nav aria-label="Calculator page sections"><strong>On this page</strong>{toc}</nav></aside>
         <article className={styles.education} aria-label={`${tool.heading} guide`}>
           <section id="how-to-use"><h2>How to use this calculator</h2><ol>{tool.steps.map(step => <li key={step}>{step}</li>)}</ol></section>
-          {tool.sections.map(section => <section key={section.id} id={section.id}>
+          {tool.sections.map((section, index) => <Fragment key={section.id}><section id={section.id}>
             <h2>{section.title}</h2>
             {section.paragraphs.map((paragraph, i) => <p key={i}><InlineText content={paragraph} /></p>)}
             {section.formula && <aside className={styles.formula} aria-label="Formula">{section.formula}</aside>}
             {section.table && <div className={styles.tableScroll} role="region" aria-label={`${section.title} summary table`} tabIndex={0}><table><caption>{section.title}: at a glance</caption><thead><tr>{section.table.headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{section.table.rows.map((row, i) => <tr key={i}>{row.map((cell, j) => j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>}
             {section.bullets && <ul>{section.bullets.map((bullet, i) => <li key={i}><InlineText content={bullet} /></li>)}</ul>}
-          </section>)}
+          </section>{index === Math.max(0, Math.ceil(tool.sections.length / 2) - 1) && <BrokerRecommendations placement="middle" />}</Fragment>)}
           <section id="calculator-faq" className={styles.faq}><h2>Frequently asked questions</h2>{tool.faqs.map(faq => <details key={faq.question}><summary><h3>{faq.question}</h3><ChevronDown size={19} aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}</section>
           <aside className={styles.methodNote}><h2>Calculation notes</h2><p>Results use the formulas and assumptions above. Calculations keep unrounded values internally; displayed amounts are rounded. These tools are educational estimates, not personal financial advice or broker execution quotes.</p><p>Read <Link href="/about#research-methodology">how we research</Link> or <Link href="/about#corrections">how to report a correction</Link>.</p></aside>
         </article>

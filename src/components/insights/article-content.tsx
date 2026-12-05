@@ -44,15 +44,15 @@ function EducationalInfographic({ block }: { block: InsightInfographic }) {
 export function ArticleContent({ article }: { article: InsightArticle }) {
   const introduction = article.blocks.findIndex(block => block.type === "paragraph");
   const brokerActions = article.blocks.filter(block => block.type === "broker-cta");
+  const headings = article.blocks.flatMap((block, index) => block.type === "heading" && block.level === 2 ? [index] : []);
+  const middle = headings[Math.floor(headings.length / 2)];
   const sections = article.blocks.flatMap(block => block.type === "quick-answer"
     ? [{ id: block.id, text: block.title }]
     : block.type === "heading" && block.level === 2 ? [{ id: block.id, text: block.text }] : []);
   return <div className="insight-content" data-article-content>
     {article.blocks.map((block, index) => {
       switch (block.type) {
-        case "paragraph": return <Fragment key={index}><p><InlineText content={block.content} /></p>{index === introduction && (brokerActions.length
-          ? <nav className="insight-broker-shortlist" data-broker-discovery aria-label="Brokers compared in this guide"><strong>In this comparison</strong><div>{brokerActions.map(action => <a key={action.broker} href={`#${action.sectionId}`}>{action.broker}</a>)}</div></nav>
-          : <BrokerRecommendations />)}</Fragment>;
+        case "paragraph": return <Fragment key={index}><p><InlineText content={block.content} /></p>{index === introduction && <><BrokerRecommendations />{brokerActions.length > 0 && <nav className="insight-broker-shortlist" aria-label="Brokers compared in this guide"><strong>In this comparison</strong><div>{brokerActions.map(action => <a key={action.broker} href={`#${action.sectionId}`}>{action.broker}</a>)}</div></nav>}</>}</Fragment>;
         case "quick-answer": return <Fragment key={block.id}>
           <section className="insight-answer" data-quick-answer aria-labelledby={block.id}>
             <h2 id={block.id}>{block.title}</h2><p><InlineText content={linkPhrases(block.answer, block.anchors)} /></p>
@@ -67,9 +67,7 @@ export function ArticleContent({ article }: { article: InsightArticle }) {
           const items = block.items.map((item, i) => <li key={i}><InlineText content={item} /></li>);
           return block.ordered ? <ol key={index} className="insight-steps">{items}</ol> : <ul key={index} className="insight-bullets">{items}</ul>;
         }
-        case "heading": return block.level === 2
-          ? <h2 key={block.id} id={block.id}>{block.text}</h2>
-          : <h3 key={block.id} id={block.id}>{block.text}</h3>;
+        case "heading": return <Fragment key={block.id}>{index === middle && <BrokerRecommendations placement="middle" />}{block.level === 2 ? <h2 id={block.id}>{block.text}</h2> : <h3 id={block.id}>{block.text}</h3>}</Fragment>;
         case "table": return <DataTable key={index} headers={block.headers} rows={block.rows} label={block.label} />;
         case "infographic": return <EducationalInfographic key={block.id} block={block} />;
         case "broker-cta": return <aside key={block.broker} className="insight-broker-action" data-broker-signup={block.broker} aria-label={`${block.broker} account information`}>

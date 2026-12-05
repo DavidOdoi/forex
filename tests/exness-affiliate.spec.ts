@@ -58,8 +58,16 @@ test("commercial disclosures reflect active links while country-specific signup 
   }
   await page.goto("/"); await expect(page.locator("#faq")).toContainText("Some broker links are affiliate links");
   await page.goto("/about"); await expect(page.locator("#commercial-policy")).toContainText("may earn compensation");
-  const sri = await (await request.get("/forex-brokers/sri-lanka")).text(); expect(sri).not.toContain(exnessPartnerUrl);
-  expect(sri).toContain("https://my.exness.com/accounts/sign-up?lng=en");
+  await page.goto("/forex-brokers/sri-lanka");
+  // The article's own Sri Lanka account links remain ordinary links. Separate
+  // geo strips depend on the visitor's residence, not the article's country.
+  const sriLinks = await page.locator("main").evaluate(node => {
+    const copy = node.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("[data-broker-discovery],script").forEach(panel => panel.remove());
+    return [...copy.querySelectorAll("a[href]")].map(link => link.getAttribute("href"));
+  });
+  expect(sriLinks).not.toContain(exnessPartnerUrl);
+  expect(sriLinks).toContain("https://my.exness.com/accounts/sign-up?lng=en");
   const recommendation = await (await request.get("/api/broker-recommendations?country=KE")).json();
   expect(JSON.stringify(recommendation)).not.toContain(exnessPartnerUrl);
   await page.goto("/reviews/xm");
