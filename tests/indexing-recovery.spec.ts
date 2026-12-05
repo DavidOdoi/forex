@@ -55,12 +55,19 @@ test("redundant Global URLs redirect while regional facts and data endpoints ret
   expect((await request.get("/reviews/exness?country=Unknown", { maxRedirects:0 })).status()).toBe(404);
   await page.goto("/reviews/exness");
   await expect(page.locator('.br-scope-links a[href="/reviews/exness?country=British+Virgin+Islands"]')).toHaveCount(1);
-  await page.getByLabel("Review scope", { exact:true }).selectOption("British Virgin Islands");
-  await expect(page).toHaveURL(/country=British\+Virgin\+Islands$/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${siteOrigin}/reviews/exness?country=British+Virgin+Islands`);
-  await page.getByLabel("Review scope", { exact:true }).selectOption("Global");
+  for (const country of ["British Virgin Islands", "Global", "Seychelles", "British Virgin Islands"]) {
+    await page.getByLabel("Review scope", { exact:true }).selectOption(country);
+    await expect(page).toHaveURL(new URL(reviewHref("exness", country), page.url()).href);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL(reviewHref("exness", country), siteOrigin).href);
+    await expect(page.locator('meta[name="description"]')).toHaveCount(1);
+    if (country !== "Global") await expect(page).toHaveTitle(new RegExp(country));
+  }
+  await page.locator(".br-scope-links summary").click();
+  await page.locator(".br-scope-links").getByRole("link", { name: "Global overview", exact: true }).click();
   await expect(page).toHaveURL(/\/reviews\/exness$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${siteOrigin}/reviews/exness`);
 });
 
 test("the nine historical noindex examples are currently indexable primary pages", async ({ request }) => {

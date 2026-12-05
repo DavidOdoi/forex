@@ -1,7 +1,5 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { ChevronDown, Globe2, Info, X } from "lucide-react";
 import { reviewHref } from "@/lib/reviews/urls";
 
@@ -30,15 +28,16 @@ export function ReaderContents({ links }: { links: { id: string; label: string }
 }
 
 export function ReaderMarket({ current, countries, slug }: { current: string | null; countries: string[]; slug: string }) {
-  const router = useRouter();
+  // A scope change replaces entity facts and metadata together. A document
+  // navigation avoids retaining stale streamed tags from the previous scope.
   return <div className="br-market">
     <label htmlFor="reader-market"><Globe2 size={15} />Review scope</label>
-    <div><select id="reader-market" value={current ?? ""} disabled={!countries.length} onChange={e => router.push(reviewHref(slug, e.target.value))}>
+    <div><select id="reader-market" value={current ?? ""} disabled={!countries.length} onChange={e => window.location.assign(reviewHref(slug, e.target.value))}>
       {!countries.length && <option value="">Country not established</option>}
       {countries.map(country => <option key={country} value={country}>{country === "Global" ? "Global overview" : country}</option>)}
     </select><ChevronDown size={16} aria-hidden="true" /></div>
     <p>Check your contracting company.</p>
-    {countries.length > 1 && <details className="br-scope-links"><summary>Entity source notes</summary><ul>{countries.filter(country => country !== current).map(country => <li key={country}><Link href={reviewHref(slug, country)}>{country === "Global" ? "Global overview" : country}</Link></li>)}</ul></details>}
+    {countries.length > 1 && <details className="br-scope-links"><summary>Entity source notes</summary><ul>{countries.filter(country => country !== current).map(country => <li key={country}><a href={reviewHref(slug, country)}>{country === "Global" ? "Global overview" : country}</a></li>)}</ul></details>}
   </div>;
 }
 
